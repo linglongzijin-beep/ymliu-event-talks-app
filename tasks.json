@@ -1,0 +1,34 @@
+{
+  "tasks": [
+    {
+      "id": "backend-setup",
+      "name": "Backend setup and RSS feed parser implementation",
+      "status": "done",
+      "description": "Create a Flask backend in app.py that fetches the BigQuery release notes XML, parses individual release entries (handling sub-updates like Features/Issues/Changes), and exposes a JSON endpoint with local caching."
+    },
+    {
+      "id": "frontend-html",
+      "name": "Frontend HTML structure and layout",
+      "status": "done",
+      "description": "Create templates/index.html with responsive layout, glassmorphic header, search/filter inputs, refresh button with spinner, and placeholder sections."
+    },
+    {
+      "id": "frontend-css",
+      "name": "Frontend styling",
+      "status": "done",
+      "description": "Create static/style.css with beautiful typography, CSS grid/flexbox layouts, responsive design, dark mode aesthetics, dynamic animations for the spinner, select hover states, and tweet actions."
+    },
+    {
+      "id": "frontend-js",
+      "name": "Frontend JavaScript logic",
+      "status": "done",
+      "description": "Create static/app.js to fetch data from the Flask API, parse/render cards, handle search and type filtering, manage selection states, and construct/open the Twitter/X intent for tweeting."
+    },
+    {
+      "id": "testing",
+      "name": "Testing and Verification",
+      "status": "done",
+      "description": "Run the Flask server locally, test the feed loading, XML parsing, refresh spinner, client-side filtering, and Tweet sharing intent."
+    }
+  ]
+}

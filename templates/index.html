@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Explore, filter, select, and tweet the latest Google Cloud BigQuery release notes. Track features, changes, deprecations, and issues in a clean, modern interface.">
+    <title>BigQuery Release Notes Explorer</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Custom Stylesheet -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <!-- Background Glows -->
+    <div class="glow-bg-1" aria-hidden="true"></div>
+    <div class="glow-bg-2" aria-hidden="true"></div>
+
+    <div class="app-container">
+        <!-- Main Header -->
+        <header class="app-header">
+            <div class="header-main">
+                <div class="logo-area">
+                    <svg class="logo-icon" viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+                        <polyline points="2 17 12 22 22 17"></polyline>
+                        <polyline points="2 12 12 17 22 12"></polyline>
+                    </svg>
+                    <div class="logo-text">
+                        <h1>BigQuery Release Notes</h1>
+                        <p class="logo-sub">Stay updated with Google BigQuery changes</p>
+                    </div>
+                </div>
+                
+                <div class="header-actions">
+                    <div class="status-indicator">
+                        <span class="status-dot green" id="source-dot"></span>
+                        <span class="status-label" id="status-source">Source: Cache</span>
+                    </div>
+                    
+                    <button class="refresh-button" id="refresh-btn" aria-label="Refresh release notes">
+                        <svg class="refresh-icon" id="refresh-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67"></path>
+                        </svg>
+                        <span class="refresh-label">Refresh Feed</span>
+                    </button>
+                </div>
+            </div>
+            
+            <div class="header-meta">
+                <span class="meta-item">
+                    Last updated: <strong id="last-updated-time">Never</strong>
+                </span>
+            </div>
+        </header>
+
+        <!-- Stats Dashboard Overview -->
+        <section class="stats-panel" aria-label="Statistics Dashboard">
+            <div class="stat-card" id="stat-total">
+                <span class="stat-value">0</span>
+                <span class="stat-label">Total Updates</span>
+            </div>
+            <div class="stat-card border-feature" id="stat-features">
+                <span class="stat-value">0</span>
+                <span class="stat-label">Features</span>
+            </div>
+            <div class="stat-card border-change" id="stat-changes">
+                <span class="stat-value">0</span>
+                <span class="stat-label">Changes</span>
+            </div>
+            <div class="stat-card border-issue" id="stat-issues">
+                <span class="stat-value">0</span>
+                <span class="stat-label">Issues & Deprecations</span>
+            </div>
+        </section>
+
+        <!-- Filter and Search Toolbar -->
+        <section class="toolbar-section" aria-label="Filters and Search">
+            <div class="search-wrapper">
+                <svg class="search-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="11" cy="11" r="8"></circle>
+                    <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                </svg>
+                <input type="text" id="search-input" placeholder="Search keywords (e.g., Gemini, SQL, table)..." aria-label="Search release notes">
+            </div>
+            
+            <div class="filter-wrapper">
+                <span class="filter-title">Filter by type:</span>
+                <div class="filter-tabs" id="type-filters" role="tablist">
+                    <button class="filter-tab active" data-type="all" role="tab" aria-selected="true">All</button>
+                    <button class="filter-tab" data-type="feature" role="tab" aria-selected="false">Features</button>
+                    <button class="filter-tab" data-type="change" role="tab" aria-selected="false">Changes</button>
+                    <button class="filter-tab" data-type="issue" role="tab" aria-selected="false">Issues</button>
+                    <button class="filter-tab" data-type="deprecation" role="tab" aria-selected="false">Deprecations</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Main Feed Grid -->
+        <main class="feed-main" id="feed-container">
+            <!-- Loading Skeleton Screen -->
+            <div class="loading-skeleton" id="loading-skeleton">
+                <div class="skeleton-card"></div>
+                <div class="skeleton-card"></div>
+                <div class="skeleton-card"></div>
+            </div>
+
+            <!-- Empty State / No Results -->
+            <div class="empty-state hidden" id="empty-state">
+                <svg class="empty-icon" viewBox="0 0 24 24" width="48" height="48" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <line x1="12" y1="8" x2="12" y2="12"></line>
+                    <line x1="12" y1="16" x2="12.01" y2="16"></line>
+                </svg>
+                <h2>No release notes found</h2>
+                <p>Try refining your search keyword or clearing the active filters.</p>
+                <button class="reset-filters-btn" id="reset-filters-btn">Clear All Filters</button>
+            </div>
+
+            <!-- Cards Grid -->
+            <div class="cards-grid" id="cards-grid">
+                <!-- Dynamically populated cards will go here -->
+            </div>
+        </main>
+
+        <!-- Floating Selection Action Bar -->
+        <div class="floating-action-bar" id="action-bar" aria-live="polite">
+            <div class="bar-content">
+                <div class="selection-info">
+                    <span class="selection-count" id="selection-count">0 items selected</span>
+                </div>
+                <div class="bar-actions">
+                    <button class="action-btn-secondary" id="deselect-btn">Deselect All</button>
+                    <button class="action-btn-primary" id="tweet-btn">
+                        <svg class="twitter-icon" viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
+                            <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+                        </svg>
+                        <span>Tweet Selection</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notifications -->
+    <div class="toast-container" id="toast-container" aria-live="assertive"></div>
+
+    <!-- Custom Script -->
+    <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
